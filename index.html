@@ -1,0 +1,219 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>신뢰성·MTBF 계산기 | Quality Engineering Tools</title><meta name="description" content="일정 고장률 모델로 고장률, 평균 고장시간, 운용 신뢰도와 고유 가동률을 분석하세요."><link rel="canonical" href="https://hoonkj.github.io/reliability-mtbf-calculator/"><link rel="alternate" hreflang="ko" href="https://hoonkj.github.io/reliability-mtbf-calculator/"><link rel="alternate" hreflang="en" href="https://hoonkj.github.io/reliability-mtbf-calculator/en.html">
+<style>*{box-sizing:border-box}:root{--navy:#123347;--ink:#203b4b;--muted:#597080;--teal:#086b69;--line:#dbe6e9;--bg:#f1f6f7}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Malgun Gothic",sans-serif}header{background:var(--navy);color:#fff;padding:27px 20px 34px}.wrap,main{max-width:1180px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{color:#b6e3df;font-size:12px;font-weight:700;letter-spacing:1.7px}.lang{color:#fff;border:1px solid #7aa2ad;text-decoration:none;border-radius:8px;padding:7px 13px;font-size:13px}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.65px;margin:12px 0 9px}header p{margin:0;color:#d4e7eb}main{padding:20px 18px 30px}.layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:17px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px #12334708}h2{font-size:20px;margin:0 0 15px}h3{font-size:15px;color:var(--teal);margin:15px 0 9px}label{display:block;font-size:13px;font-weight:650;margin:0 0 5px}input,select,button{font:inherit}input,select{width:100%;min-width:0;border:1px solid #b7c9d0;background:#fff;color:var(--ink);border-radius:8px;padding:10px}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #80c5c0;outline-offset:2px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}.hint{font-size:12px;color:var(--muted);margin:8px 0 12px}button{cursor:pointer;background:white;border:1px solid #b7c9d0;border-radius:8px;padding:10px 13px;font-weight:650;color:var(--ink)}button.primary{background:var(--teal);border-color:var(--teal);color:white;flex:1}button:hover{filter:brightness(.97)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.metric{min-width:0;background:#e9f5f2;border:1px solid #daeae5;border-radius:11px;padding:13px}.metric small{color:#476775;font-size:12px}.metric strong{display:block;font-size:clamp(23px,3.6vw,34px);color:var(--teal);line-height:1.18;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;margin:6px 0}.metric .sub{font-size:12px;color:var(--muted)}.decision{border:1px solid #dce6e9;border-radius:10px;padding:13px;margin:0 0 12px;background:#f1f6f7}.decision strong{display:block;font-size:24px;line-height:1.2;margin:4px 0}.decision.good{background:#e9f5f2;color:#12664e;border-color:#d1e9df}.decision.bad{background:#fff0ed;color:#9c3c2a;border-color:#f3d6cd}.notice,.error{background:#fff4e4;color:#775020;padding:10px 12px;border-radius:8px;font-size:13px;margin:10px 0}.error{background:#fcebe7;color:#8f2d21}.chartwrap{position:relative}canvas{display:block;width:100%;height:300px;max-width:100%;margin-top:8px}.chartkey{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;color:var(--muted);font-size:12px}.chartkey i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}th,td{text-align:right;padding:8px 5px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:#466775}.notes li{color:#405867;margin:7px 0;font-size:14px}.notes ul{padding-left:21px}.notes a{color:var(--teal)}.footer{text-align:center;font-size:12px;color:var(--muted);padding:0 20px 18px}#status{font-size:12px;color:var(--teal);min-height:15px}[hidden]{display:none!important}@media(max-width:830px){.layout{grid-template-columns:1fr}header{padding:22px 16px 26px}main{padding:14px 10px}.panel{padding:16px}}@media(max-width:380px){.grid2{grid-template-columns:1fr}canvas{height:265px}}@media print{body{background:white}header{background:white;color:var(--navy);padding:8px 0}header p,.brand{color:var(--ink)}.lang,.actions,.footer,#status,#sl-ga4-panel,#sl-ga4-settings-wrap{display:none!important}.layout{display:block}.panel{box-shadow:none;break-inside:avoid}main{padding:0}canvas{height:250px}}
+.formgroup{border-top:1px solid var(--line);padding-top:13px;margin-top:15px}.summary{background:#f1f6f7;border-radius:10px;padding:12px;margin:0 0 13px;color:var(--muted);font-size:13px}.metric strong{font-size:clamp(23px,3.1vw,31px)}.submetric{font-size:12px;color:var(--muted);margin:5px 0 0}.chart{width:100%;display:block;overflow:visible;background:#fbfdfd;border:1px solid var(--line);border-radius:10px}.chart text{font-family:system-ui,sans-serif;fill:#526b79;font-size:12px}.chart .axislabel{font-size:13px;font-weight:600}.chart .axis{stroke:#8ea7b3;stroke-width:1}.chart .grid{stroke:#e0eaed;stroke-width:1}.chart .curve{stroke:#086b69;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.chart .marker{stroke:#c17d35;stroke-width:1.5;stroke-dasharray:4 4}.chart .target{stroke:#4e79a7;stroke-width:1.5;stroke-dasharray:5 4}.chartkey span{display:inline-flex;align-items:center;gap:4px}.chartkey{margin-top:8px}.tablewrap table{min-width:380px}td,th{font-variant-numeric:tabular-nums}.notes a{display:inline-block;margin:3px 12px 3px 0}.stale{font-size:13px;color:#8c5720}.notes li{overflow-wrap:anywhere}@media print{.inputpanel{display:none}.chart{max-height:300px}.panel{break-inside:auto}.metric,.chart,tr{break-inside:avoid}table{min-width:0}}
+</style><style id="sl-ga4-css">
+#sl-ga4-panel {position:fixed;z-index:2147483000;bottom:16px;right:16px;width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:18px;background:#fff;color:#203646;border:1px solid #c6d4db;border-radius:12px;box-shadow:0 4px 24px #14394e26;font:14px/1.55 system-ui,sans-serif;text-align:left}
+#sl-ga4-panel[hidden]{display:none!important}
+#sl-ga4-panel p{margin:8px 0 12px;color:#405763;font:inherit}
+#sl-ga4-panel strong{font-size:16px}
+#sl-ga4-panel a{color:#17676b;text-decoration:underline}
+#sl-ga4-panel button,#sl-ga4-settings{cursor:pointer;font:inherit;border:1px solid #b9cbd0;border-radius:8px;background:#fff;color:#14394e;padding:9px 14px;min-height:38px;width:auto;max-width:100%;margin:0;box-sizing:border-box}
+#sl-ga4-panel button#sl-ga4-yes{background:#146b70;color:white;border-color:#146b70}
+#sl-ga4-buttons{display:flex;gap:8px;flex-wrap:wrap}
+#sl-ga4-settings-wrap{text-align:center;padding:10px 16px 24px}
+#sl-ga4-settings{font-size:12px}
+@media print{#sl-ga4-panel,#sl-ga4-settings-wrap{display:none!important}}
+</style></head><body>
+<header><div class="wrap"><div class="top"><span class="brand">QUALITY ENGINEERING TOOLS</span><a class="lang" href="./en.html" data-t="lang">English</a></div><h1>신뢰성·MTBF 계산기</h1><p>일정 고장률 모델로 고장률, 평균 고장시간, 운용 신뢰도와 고유 가동률을 분석하세요.</p></div></header>
+<main><div class="layout"><section class="panel inputpanel"><h2 data-t="input">신뢰성 정보 입력</h2><form id="form" novalidate>
+<div class="grid2"><div><label for="type" data-t="type">제품·장비 유형</label><select id="type"><option value="repairable" data-t="repairable">수리 가능한 장비</option><option value="nonrepairable" data-t="nonrepairable">수리 불가능한 제품</option></select></div><div><label for="method" data-t="method">입력 방식</label><select id="method"><option value="observed" data-t="observed">시험·운용 실측 데이터</option><option value="known" data-t="known">알려진 평균 수명·MTBF</option></select></div></div>
+<div id="observedFields" class="formgroup"><h3 data-t="observedHeading">시험·운용 데이터</h3><div class="grid2"><div><label for="exposure" data-t="exposure">총 운용·시험 시간 (시간)</label><input id="exposure" type="number" min="0" step="any" value="100000"></div><div><label for="failures" data-t="failures">고장 건수</label><input id="failures" type="number" min="0" step="1" value="5"></div></div><p class="hint" id="exposureNote"></p></div>
+<div id="knownFields" class="formgroup" hidden><label for="mean" id="meanLabel"></label><input id="mean" type="number" min="0" step="any" value="20000"><p class="hint" data-t="knownNote">시간 단위의 양수 평균값을 입력하세요. 실측 데이터의 새 추정값이 아닌 입력값을 기반으로 계산합니다.</p></div>
+<div id="repairFields" class="formgroup"><h3 data-t="repairHeading">고장 수리 데이터 (선택)</h3><div id="repairObserved"><div class="grid2"><div><label for="repairHours" data-t="repairHours">총 실제 수리시간 (시간)</label><input id="repairHours" type="number" min="0" step="any" value="20"></div><div><label for="repairs" data-t="repairs">수리 완료 건수</label><input id="repairs" type="number" min="1" step="1" value="5"></div></div><p class="hint" data-t="repairNote">해당 고장 중 수리가 완료된 건의 실제 시정 수리시간을 합산하세요. 미확인 시 두 칸을 비워 두세요. 예방정비 및 부품 대기 시간은 제외합니다.</p></div><div id="repairKnown" hidden><label for="mttr" data-t="mttrInput">알려진 MTTR (시간, 선택 입력)</label><input id="mttr" type="number" min="0" step="any" value="4"><p class="hint" data-t="mttrNote">실제 시정 수리 평균시간입니다. 모르면 비워 두세요.</p></div></div>
+<div class="formgroup"><h3 data-t="missionHeading">운용 조건 및 목표</h3><div class="grid2"><div><label for="mission" data-t="mission">예상 무고장 운용시간 (시간)</label><input id="mission" type="number" min="0" step="any" value="1000"></div><div><label for="target" data-t="target">목표 신뢰도 (%)</label><input id="target" type="number" min="0" max="100" step="any" value="95"></div></div><label for="horizon" data-t="horizon">그래프 최대 시간 (선택, 시간)</label><input id="horizon" type="number" min="0" step="any" placeholder=""><p class="hint" data-t="horizonNote">비워 두면 그래프 범위를 자동 설정합니다. 목표 신뢰도는 0% 초과 100% 이하로 입력하세요.</p></div>
+<div class="actions"><button type="submit" class="primary" data-t="calc">신뢰성 계산하기</button><button type="button" id="reset" data-t="reset">예시값 복원</button></div><p class="error" role="alert" id="error" hidden></p><p class="stale" id="stale" data-t="stale" hidden>입력값이 변경되었습니다. 다시 계산해 주세요.</p>
+</form></section>
+<section class="panel" id="results" hidden aria-live="polite"><h2 data-t="results">신뢰성 분석 결과</h2><div class="summary" id="summary"></div>
+<div class="grid2"><div class="metric full"><small id="meanTitle"></small><strong id="meanResult"></strong><div class="sub" id="meanNote"></div></div><div class="metric"><small data-t="reliability">운용 신뢰도 R(t)</small><strong id="reliability"></strong><div id="missionNote" class="sub"></div></div><div class="metric"><small data-t="targetTime">목표 신뢰도 도달 운용시간</small><strong id="targetTime"></strong><div id="targetNote" class="sub"></div></div><div class="metric"><small data-t="lambdaLabel">고장률 λ</small><strong id="lambda"></strong><div class="sub" data-t="lambdaUnit">운용 1시간당 고장률 (1/h)</div></div><div class="metric"><small data-t="failureProbability">고장확률 F(t)</small><strong id="failureProbability"></strong><div class="sub" data-t="failureNote">운용시간 중 1회 이상 고장 발생 확률</div></div><div class="metric" id="mttrCard"><small data-t="mttrLabel">MTTR · 평균 수리시간</small><strong id="mttrResult"></strong><div class="sub" data-t="hours">시간 단위</div></div><div class="metric" id="availabilityCard"><small data-t="availability">고유 가동률 Aᵢ</small><strong id="availability"></strong><div class="sub" data-t="availabilityNote">MTBF / (MTBF + MTTR)</div></div></div>
+<p class="notice" id="notice" hidden></p>
+<div id="zerobound" class="decision" hidden><small data-t="boundTitle">평균 시간 · 단측 95% 신뢰하한</small><strong id="bound"></strong><span id="boundDetail"></span></div>
+<div id="curveSection"><h3 data-t="curve">운용시간별 신뢰도 곡선 R(t)</h3><svg id="graph" class="chart" viewBox="0 0 650 290" role="img"></svg><div class="chartkey"><span><i style="background:#086b69"></i><span data-t="reliability">운용 신뢰도 R(t)</span></span><span><i style="background:#c17d35"></i><span data-t="mission">예상 무고장 운용시간 (시간)</span></span><span><i style="background:#4e79a7"></i><span data-t="target">목표 신뢰도 (%)</span></span></div><p class="hint" data-t="curveNote">수리 후 가동 여부가 아니라 해당 시간 동안 고장 없이 운용할 확률입니다. 운용시간·목표시간 지점이 그래프 범위 안에 있을 때만 표시됩니다.</p></div>
+<h3 data-t="indicators">세부 신뢰성 지표</h3><div class="tablewrap"><table><thead><tr><th data-t="indicator">지표</th><th data-t="value">계산값</th></tr></thead><tbody id="indicators"></tbody></table></div><div class="actions"><button type="button" id="copy" data-t="copy">결과 복사</button><button type="button" id="csv" data-t="csv">결과·신뢰도 곡선 CSV 저장</button><button type="button" id="print" data-t="print">인쇄 / PDF 저장</button></div><p id="status" role="status"></p>
+</section></div>
+<section class="panel notes"><h2 data-t="rules">계산 기준 및 주의사항</h2><ul id="rules"></ul><a href="https://www.itl.nist.gov/div898/handbook/apr/section4/apr451.htm" target="_blank" rel="noopener noreferrer" data-t="ref1">NIST: 일정 고장률 추정</a><a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr161.htm" target="_blank" rel="noopener noreferrer" data-t="ref2">NIST: 지수분포 모델</a><a href="https://extapps.ksc.nasa.gov/Reliability/Documents/Availability_What_is_it.pdf" target="_blank" rel="noopener noreferrer" data-t="ref3">NASA: 가동률 정의</a></section>
+</main><footer class="footer" data-t="footer">Quality Engineering Tools · 무료 계산기 · 입력값은 브라우저 내에서 처리됩니다.</footer>
+<script>
+'use strict';
+const t={"title": "신뢰성·MTBF 계산기", "desc": "일정 고장률 모델로 고장률, 평균 고장시간, 운용 신뢰도와 고유 가동률을 분석하세요.", "lang": "English", "input": "신뢰성 정보 입력", "type": "제품·장비 유형", "repairable": "수리 가능한 장비", "nonrepairable": "수리 불가능한 제품", "method": "입력 방식", "observed": "시험·운용 실측 데이터", "known": "알려진 평균 수명·MTBF", "observedHeading": "시험·운용 데이터", "exposure": "총 운용·시험 시간 (시간)", "failures": "고장 건수", "exposureRep": "동일 조건의 장비별 실제 운전시간을 합산하세요. 수리로 정지한 시간은 제외하고, 같은 관측기간의 모든 고장을 집계하세요.", "exposureNon": "제품별 고장까지의 시간 또는 관측 종료까지의 시간을 합산하세요. 고장 나지 않은 제품은 실제 관측시간만 포함합니다.", "knownNote": "시간 단위의 양수 평균값을 입력하세요. 실측 데이터의 새 추정값이 아닌 입력값을 기반으로 계산합니다.", "mtbfInput": "알려진 MTBF (시간)", "mttfInput": "알려진 MTTF (시간)", "mean": "평균 시간 (시간)", "repairHeading": "고장 수리 데이터 (선택)", "repairHours": "총 실제 수리시간 (시간)", "repairs": "수리 완료 건수", "repairNote": "해당 고장 중 수리가 완료된 건의 실제 시정 수리시간을 합산하세요. 미확인 시 두 칸을 비워 두세요. 예방정비 및 부품 대기 시간은 제외합니다.", "mttrInput": "알려진 MTTR (시간, 선택 입력)", "mttr": "MTTR (시간)", "mttrNote": "실제 시정 수리 평균시간입니다. 모르면 비워 두세요.", "missionHeading": "운용 조건 및 목표", "mission": "예상 무고장 운용시간 (시간)", "target": "목표 신뢰도 (%)", "horizon": "그래프 최대 시간 (선택, 시간)", "horizonNote": "비워 두면 그래프 범위를 자동 설정합니다. 목표 신뢰도는 0% 초과 100% 이하로 입력하세요.", "calc": "신뢰성 계산하기", "reset": "예시값 복원", "stale": "입력값이 변경되었습니다. 다시 계산해 주세요.", "results": "신뢰성 분석 결과", "mtbfTitle": "MTBF · 평균 고장 간격", "mttfTitle": "MTTF · 평균 고장 수명", "estimated": "총 운용·시험 시간 ÷ 고장 건수 (시간)", "provided": "입력한 평균 시간 기준", "noFiniteMean": "고장 0건에서 유한한 점추정값을 구할 수 없습니다.", "reliability": "운용 신뢰도 R(t)", "targetTime": "목표 신뢰도 도달 운용시간", "lambdaLabel": "고장률 λ", "lambdaUnit": "운용 1시간당 고장률 (1/h)", "failureProbability": "고장확률 F(t)", "failureNote": "운용시간 중 1회 이상 고장 발생 확률", "mttrLabel": "MTTR · 평균 수리시간", "availability": "고유 가동률 Aᵢ", "availabilityNote": "MTBF / (MTBF + MTTR)", "hour": "시간", "hours": "시간 단위", "boundTitle": "평균 시간 · 단측 95% 신뢰하한", "upperRate": "고장률 단측 95% 신뢰상한", "curve": "운용시간별 신뢰도 곡선 R(t)", "curveNote": "수리 후 가동 여부가 아니라 해당 시간 동안 고장 없이 운용할 확률입니다. 운용시간·목표시간 지점이 그래프 범위 안에 있을 때만 표시됩니다.", "indicators": "세부 신뢰성 지표", "indicator": "지표", "value": "계산값", "perM": "100만 시간당 고장률", "perMillionUnit": "/10⁶ h", "fit": "고장률 FIT", "median": "중앙 무고장 시간 (B50)", "axisTime": "운용시간 (h)", "copy": "결과 복사", "csv": "결과·신뢰도 곡선 CSV 저장", "print": "인쇄 / PDF 저장", "rules": "계산 기준 및 주의사항", "ref1": "NIST: 일정 고장률 추정", "ref2": "NIST: 지수분포 모델", "ref3": "NASA: 가동률 정의", "footer": "Quality Engineering Tools · 무료 계산기 · 입력값은 브라우저 내에서 처리됩니다.", "invalid": "다음 입력값을 확인하세요:", "badRepairs": "수리시간과 완료 건수를 모두 입력하거나 모두 비워 두세요. 완료 건수는 고장 건수 이하의 양의 정수여야 합니다.", "zeroNote": "고장 0건은 관측 고장률이 0이라는 의미이며, 무고장·무한 수명을 보장하지 않습니다. 유한한 평균 시간 점추정, 신뢰도 곡선 및 목표시간을 표시하지 않고 일정 고장률 모델의 단측 95% 신뢰한계를 제공합니다.", "noRepair": "수리 데이터가 없으면 MTTR 및 고유 가동률을 산출할 수 없습니다.", "outside": "운용시간 또는 목표시간이 선택한 그래프 범위 밖에 있습니다.", "saved": "CSV 파일을 준비했습니다.", "copied": "결과를 복사했습니다.", "copyfail": "클립보드를 사용할 수 없습니다. CSV 저장을 이용하세요.", "model": "지수분포 / 동질 포아송 과정 · 일정 고장률 · 고유 가동률", "rulesList": ["실측 자료의 고장률 λ = 고장 건수 ÷ 총 운용·시험 시간. 고장이 발생한 경우 MTBF(수리 가능) 또는 MTTF(수리 불가능) = 1/λ. 동일 조건에서 실제 운용·관측시간을 사용하고 수리 정지시간은 제외하세요.", "지수분포 또는 동질 포아송 과정은 일정 고장률을 가정합니다. R(t) = exp(−λt), F(t) = 1 − R(t), 목표 운용시간 = −ln(목표 신뢰도 비율)/λ. 수리 가능 장비의 신뢰도는 해당 운용기간 중 무고장 확률이며 수리 후 가동률과 다릅니다.", "MTTR = 수리 완료 건의 실제 시정 수리시간 합계 ÷ 수리 완료 건수. 고유 가동률 = MTBF / (MTBF + MTTR). 예방정비, 물류 대기 및 기타 정지시간은 제외합니다.", "FIT = λ × 10⁹ (10억 운용시간당 고장 수). 중앙 무고장 시간 = ln(2)/λ. 평균 시간은 보장 수명이 아닙니다.", "고장 0건의 단측 95% 고장률 신뢰상한 = −ln(0.05) ÷ 총 관측시간. 평균 시간 신뢰하한은 그 역수입니다. 적절한 시간 절단 시험 또는 동등한 관측 모델을 가정하며 실제 고장률 0을 증명하지 않습니다.", "와이블 분포·마모 고장, 고장이 있는 자료의 신뢰구간, 상이한 운용 조건의 혼합 분석, 안전·인증 판정은 지원하지 않습니다. 적용 절차 및 대표성 있는 자료에 따라 해석하세요. 예시값은 설명용입니다."]};
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
+$('rules').innerHTML=t.rulesList.map(x=>'<li>'+x+'</li>').join('');
+function read(id,min,max,integer=false,optional=false){
+ const el=$(id),s=el.value.trim();
+ if(el.validity?.badInput)throw Error(t.invalid+' '+(t[id]||id));
+ if(s===''&&optional)return null;
+ const n=Number(s);
+ if(s===''||!Number.isFinite(n)||n<min||n>max||(integer&&!Number.isInteger(n)))throw Error(t.invalid+' '+(t[id]||id));
+ return n;
+}
+function setup(){
+ const obs=$('method').value==='observed',rep=$('type').value==='repairable';
+ $('observedFields').hidden=!obs;$('knownFields').hidden=obs;$('repairFields').hidden=!rep||(obs&&$('failures').value.trim()!==''&&Number($('failures').value)===0);
+ $('repairObserved').hidden=!obs;$('repairKnown').hidden=obs;
+ $('meanLabel').textContent=rep?t.mtbfInput:t.mttfInput;
+ $('exposureNote').textContent=rep?t.exposureRep:t.exposureNon;
+}
+function analyze(x){
+ const {rep,observed,exposure,failures,knownMean,repairHours,repairs,knownMttr,mission,target,horizon}=x;
+ const zero=observed&&failures===0;
+ const mean=observed?(zero?null:exposure/failures):knownMean;
+ const lambda=observed?failures/exposure:1/knownMean;
+ const mttr=!rep?null:observed?(repairHours===null?null:repairHours/repairs):knownMttr;
+ const avail=rep&&mean!==null&&mttr!==null?1/(1+mttr/mean):null;
+ const h=mean===null?null:horizon??Math.max(mission*2,3*mean,1e-12);
+ const r=mean===null?null:Math.exp(-lambda*mission);
+ const f=mean===null?null:-Math.expm1(-lambda*mission);
+ const targetTime=mean===null?null:-Math.log(target/100)*mean;
+ const upper=zero?-Math.log(.05)/exposure:null;
+ const lower=zero?1/upper:null;
+ const points=mean===null?[]:Array.from({length:101},(_,i)=>{const time=h*i/100; return [time,Math.exp(-lambda*time),-Math.expm1(-lambda*time)];});
+ return { ...x,zero,mean,lambda,mttr,avail,h,r,f,targetTime,upper,lower,points,median:mean===null?null:Math.LN2*mean,fit:lambda*1e9,perM:lambda*1e6 };
+}
+function getInputs(){
+ const rep=$('type').value==='repairable',observed=$('method').value==='observed';
+ const exposure=observed?read('exposure',1e-12,1e12):null,failures=observed?read('failures',0,1e9,true):null;
+ const knownMean=observed?null:read('mean',1e-12,1e12);
+ let repairHours=null,repairs=null,knownMttr=null;
+ if(rep&&observed&&failures>0){
+  repairHours=read('repairHours',0,1e12,false,true);repairs=read('repairs',1,1e9,true,true);
+  if((repairHours===null)!==(repairs===null)||repairs!==null&&repairs>failures)throw Error(t.badRepairs);
+ }else if(rep&&!observed)knownMttr=read('mttr',0,1e12,false,true);
+ return {rep,observed,exposure,failures,knownMean,repairHours,repairs,knownMttr,mission:read('mission',0,1e12),target:read('target',1e-9,100),horizon:read('horizon',1e-12,1e12,false,true)};
+}
+function fmt(n){
+ if(n===null||!Number.isFinite(n))return '—';
+ if(n===0)return '0';
+ if(Math.abs(n)<.0001||Math.abs(n)>=1e9)return n.toExponential(5);
+ return n.toLocaleString('ko',{maximumSignificantDigits:8});
+}
+function pct(n){
+ if(n===null||!Number.isFinite(n))return '—';
+ const p=n*100;
+ if(p!==0&&p<.0001)return p.toExponential(4)+'%';
+ if(n<1&&p>=99.99995)return '>99.9999%';
+ return p.toLocaleString('ko',{minimumFractionDigits:2,maximumFractionDigits:4})+'%';
+}
+function hour(n){return n===null?'—':fmt(n)+' '+t.hour;}
+function chartFmt(n){if(n===0)return '0';return (Math.abs(n)>=1e6||Math.abs(n)<.001)?n.toExponential(1):n.toLocaleString('ko',{maximumSignificantDigits:4});}
+function dataRows(d){
+ const rows=[[t.lambdaLabel,d.lambda,'1/h'],[t.perM,d.perM,t.perMillionUnit],[t.fit,d.fit,'FIT'],[t.median,d.median,'h'],[t.mission,d.mission,'h'],[t.reliability,d.r===null?null:d.r*100,'%'],[t.failureProbability,d.f===null?null:d.f*100,'%'],[t.target,d.target,'%'],[t.targetTime,d.targetTime,'h']];
+ if(d.rep) rows.push([t.mttrLabel,d.mttr,'h'],[t.availability,d.avail===null?null:d.avail*100,'%']);
+ if(d.zero) rows.push([t.boundTitle,d.lower,'h'],[t.upperRate,d.upper,'1/h']);
+ return rows;
+}
+function chart(d){
+ const g=$('graph'),X=65,Y=16,W=560,H=221;
+ g.setAttribute('aria-label',t.curve);
+ const x=n=>X+W*n/d.h,y=v=>Y+H*(1-v);
+ let s='';
+ for(let i=0;i<=4;i++){
+  const a=i/4,xx=x(d.h*a),yy=y(a);
+  s+='<line class="grid" x1="'+X+'" y1="'+yy+'" x2="'+(X+W)+'" y2="'+yy+'"/><text x="'+(X-8)+'" y="'+(yy+4)+'" text-anchor="end">'+(a*100)+'%</text>';
+  s+='<line class="grid" x1="'+xx+'" y1="'+Y+'" x2="'+xx+'" y2="'+(Y+H)+'"/><text x="'+xx+'" y="'+(Y+H+20)+'" text-anchor="middle">'+chartFmt(d.h*a)+'</text>';
+ }
+ s+='<path class="axis" fill="none" d="M'+X+' '+Y+'V'+(Y+H)+'H'+(X+W)+'"/>';
+ const target=d.target/100; s+='<line class="target" x1="'+X+'" y1="'+y(target)+'" x2="'+(X+W)+'" y2="'+y(target)+'"/>';
+ const samples=[...d.points.map(p=>p[0]),...Array.from({length:41},(_,i)=>Math.min(d.h,d.mean*i/10))].sort((a,b)=>a-b);
+ s+='<path class="curve" d="'+samples.map((time,i)=>(i?'L':'M')+x(time).toFixed(3)+' '+y(Math.exp(-d.lambda*time)).toFixed(3)).join(' ')+'"/>';
+ if(d.mission<=d.h){const xx=x(d.mission),yy=y(d.r);s+='<line class="marker" x1="'+xx+'" y1="'+Y+'" x2="'+xx+'" y2="'+(Y+H)+'"/><circle cx="'+xx+'" cy="'+yy+'" r="4" fill="#c17d35"><title>'+t.mission+': '+fmt(d.mission)+' h, '+pct(d.r)+'</title></circle>';}
+ if(d.targetTime<=d.h)s+='<circle cx="'+x(d.targetTime)+'" cy="'+y(target)+'" r="4" fill="#4e79a7"><title>'+t.targetTime+': '+fmt(d.targetTime)+' h</title></circle>';
+ s+='<text x="'+(X+W/2)+'" y="281" class="axislabel" text-anchor="middle">'+t.axisTime+'</text>';
+ g.innerHTML=s;
+}
+function summary(d){
+ const a=[d.rep?t.repairable:t.nonrepairable,d.observed?t.observed:t.known];
+ if(d.observed){a.push(t.exposure+': '+hour(d.exposure),t.failures+': '+fmt(d.failures));if(d.rep&&d.mttr!==null)a.push(t.repairHours+': '+hour(d.repairHours),t.repairs+': '+fmt(d.repairs));}
+ else a.push((d.rep?t.mtbfInput:t.mttfInput)+': '+hour(d.knownMean));
+ return a.join(' · ');
+}
+function render(d){
+ $('summary').textContent=summary(d);$('meanTitle').textContent=d.rep?t.mtbfTitle:t.mttfTitle;
+ $('meanResult').textContent=hour(d.mean);$('meanNote').textContent=d.zero?t.noFiniteMean:d.observed?t.estimated:t.provided;
+ $('reliability').textContent=pct(d.r);$('missionNote').textContent=t.mission+': '+hour(d.mission);
+ $('targetTime').textContent=hour(d.targetTime);$('targetNote').textContent=t.target+': '+fmt(d.target)+'%';
+ $('lambda').textContent=fmt(d.lambda);$('failureProbability').textContent=pct(d.f);
+ $('mttrCard').hidden=!d.rep;$('availabilityCard').hidden=!d.rep;$('mttrResult').textContent=hour(d.mttr);$('availability').textContent=pct(d.avail);
+ $('zerobound').hidden=!d.zero;$('bound').textContent=hour(d.lower);$('boundDetail').textContent=t.upperRate+': '+fmt(d.upper)+' /h';
+ let comments=[];if(d.zero)comments.push(t.zeroNote);if(d.rep&&d.mttr===null)comments.push(t.noRepair);if(!d.zero&&(d.mission>d.h||d.targetTime>d.h))comments.push(t.outside);
+ $('notice').textContent=comments.join(' ');$('notice').hidden=!comments.length;
+ $('curveSection').hidden=d.zero;if(!d.zero)chart(d);
+ $('indicators').innerHTML=dataRows(d).map(([k,v,u])=>'<tr><td>'+k+'</td><td>'+(v===null?'—':fmt(v)+' '+u)+'</td></tr>').join('');
+ $('results').hidden=false;$('stale').hidden=true;$('error').hidden=true;$('status').textContent='';
+}
+let current=null;
+function calculate(){try{setup();current=analyze(getInputs());render(current);}catch(e){current=null;$('results').hidden=true;$('error').textContent=e.message;$('error').hidden=false;$('stale').hidden=true;}}
+function reset(){
+ const vals={type:'repairable',method:'observed',exposure:'100000',failures:'5',mean:'20000',repairHours:'20',repairs:'5',mttr:'4',mission:'1000',target:'95',horizon:''};
+ for(const [k,v] of Object.entries(vals))$(k).value=v;calculate();
+}
+function invalidate(){current=null;$('results').hidden=true;$('stale').hidden=false;$('error').hidden=true;}
+for(const id of ['type','method'])$(id).addEventListener('change',()=>{setup();invalidate();});
+for(const id of ['exposure','failures','mean','repairHours','repairs','mttr','mission','target','horizon'])$(id).addEventListener('input',()=>{setup();invalidate();});
+function exportRows(d){
+ return [[t.title],[t.model],[t.type,d.rep?t.repairable:t.nonrepairable],[t.method,d.observed?t.observed:t.known],...(d.observed?[[t.exposure,d.exposure,'h'],[t.failures,d.failures]]:[]),...(d.observed&&d.rep&&d.mttr!==null?[[t.repairHours,d.repairHours,'h'],[t.repairs,d.repairs]]:[]),[d.rep?t.mtbfTitle:t.mttfTitle,d.mean??'','h'],...dataRows(d).map(row=>row.map(x=>x??'')),...(d.zero?[[t.zeroNote]]:[]),[],[t.axisTime,t.reliability+' (%)',t.failureProbability+' (%)'],...d.points.map(([h,r,f])=>[h,r*100,f*100])];
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();calculate();});$('reset').addEventListener('click',reset);
+$('csv').onclick=()=>{if(!current)return;const csv='\uFEFF'+exportRows(current).map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const uri=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=uri;a.download='reliability-mtbf-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(uri),1500);$('status').textContent=t.saved;};
+$('copy').onclick=async()=>{if(!current)return;try{await navigator.clipboard.writeText(exportRows(current).map(r=>r.join('\t')).join('\n'));$('status').textContent=t.copied;}catch(e){$('status').textContent=t.copyfail;}};
+$('print').onclick=()=>{if(current)window.print();};reset();
+</script><div id="sl-ga4-settings-wrap"><button id="sl-ga4-settings" type="button">방문 통계 설정 변경</button></div>
+<div id="sl-ga4-panel" role="region" aria-labelledby="sl-ga4-title" hidden>
+<strong id="sl-ga4-title">방문 통계 수집 안내</strong>
+<p>사이트 개선을 위해 Google Analytics 방문 통계를 사용할 수 있습니다. 동의는 선택이며, 계산기에 입력한 값이나 계산 결과는 보내지 않습니다. 쿠키 및 기기·브라우저 정보 등은 Google에서 처리될 수 있습니다. 동의 후에도 언제든 설정에서 거부할 수 있습니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google의 데이터 사용 안내</a></p>
+<div id="sl-ga4-buttons"><button id="sl-ga4-yes" type="button">통계 수집 동의</button><button id="sl-ga4-no" type="button">동의하지 않음</button></div>
+</div>
+<script id="sl-ga4-script">
+(function(){
+'use strict';
+const id='G-GMFG57W4MH', key='smart-life-tools-analytics-v1';
+const page="https://hoonkj.github.io/reliability-mtbf-calculator/", title="신뢰성·MTBF 계산기 | Quality Engineering Tools";
+const panel=document.getElementById('sl-ga4-panel');
+let started=false;
+function read(){try{return localStorage.getItem(key)}catch(e){return null}}
+function save(choice){try{localStorage.setItem(key,choice)}catch(e){}}
+function sanitizedPage(){
+ const url=new URL(page), query=new URLSearchParams(location.search);
+ const allowed={utm_source:['threads','naver','instagram','google','producthunt','reddit','hackernews','chatgpt'],utm_medium:['social','blog','organic','referral'],utm_campaign:['portal','launch']};
+ for(const name of Object.keys(allowed)){
+  const value=query.get(name);
+  if(allowed[name].includes(value))url.searchParams.set(name,value);
+ }
+ return url.href;
+}
+function sanitizedReferrer(){
+ try{const ref=new URL(document.referrer);return ['https:','http:'].includes(ref.protocol)?ref.origin+'/':''}catch(e){return ''}
+}
+function start(){
+ if(started)return;
+ started=true;
+ window['ga-disable-'+id]=false;
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){window.dataLayer.push(arguments)}
+ gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ gtag('js',new Date());
+ gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:sanitizedPage(),page_referrer:sanitizedReferrer(),page_title:title});
+ gtag('event','page_view',{page_location:sanitizedPage(),page_referrer:sanitizedReferrer(),page_title:title,send_to:id});
+ const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(tag);
+}
+function setChoice(choice){
+ save(choice);
+ panel.hidden=true;
+ if(choice==='yes'){start();return}
+ window['ga-disable-'+id]=true;
+ if(started)location.reload();
+}
+const choice=read();
+window['ga-disable-'+id]=choice!=='yes';
+if(choice==='yes')start();
+else if(choice!=='no')panel.hidden=false;
+document.getElementById('sl-ga4-yes').addEventListener('click',()=>setChoice('yes'));
+document.getElementById('sl-ga4-no').addEventListener('click',()=>setChoice('no'));
+document.getElementById('sl-ga4-settings').addEventListener('click',()=>{panel.hidden=false;document.getElementById('sl-ga4-yes').focus()});
+window.addEventListener('storage',e=>{
+ if(e.key!==key&&e.key!==null)return;
+ const choice=read();
+ if(choice==='yes'){panel.hidden=true;start()}
+ else{window['ga-disable-'+id]=true;if(started)location.reload();else panel.hidden=choice==='no'}
+});
+})();
+</script></body></html>
